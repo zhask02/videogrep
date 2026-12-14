@@ -6,9 +6,11 @@ __pycache__/
 data/raw/
 data/videos/
 data/cache/
+data/audio/
 *.mp4
 *.mkv
 *.mov
+*.mp3
 *.npy
 *.faiss
 *.pt
