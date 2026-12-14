@@ -1,3 +1,4 @@
 # Progress
 
 - [x] T0 Recon — mapped existing scripts, index files, timestamps, and search output; found the design document at `docs/design.md`.
+- [x] T1 Audio extraction — extracted 75 MP3 files (41.14 MB total); 0 failures, and `data/audio/` is untracked/ignored.
