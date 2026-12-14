@@ -1,0 +1,24 @@
+{
+  "downloaded_clips": 75,
+  "total_queries": 92,
+  "usable_queries": 77,
+  "missing_queries": 15,
+  "query_coverage": 0.837,
+  "missing_clip_ids": [
+    "-oPEG4FKHy8_60.0_210.0",
+    "2I9-kvemtSU_510.0_660.0",
+    "7PKEbzSNwts_360.0_510.0",
+    "EjV6yAxwyyI_510.0_660.0",
+    "FYU3KWg9TdQ_60.0_210.0",
+    "Ifgq2XU0G_s_60.0_210.0",
+    "Ps1SNAGQTc0_510.0_660.0",
+    "XWLHTkh1fAI_60.0_210.0",
+    "XWLHTkh1fAI_660.0_810.0",
+    "iWBU-K5dbhE_60.0_210.0",
+    "kMuq1MNhP00_210.0_360.0",
+    "m0cZFcXa5sc_60.0_210.0",
+    "ocLUzCNodj4_60.0_210.0",
+    "uE1ciE0PCIU_60.0_210.0",
+    "yITWrNLEGLE_60.0_210.0"
+  ]
+}
