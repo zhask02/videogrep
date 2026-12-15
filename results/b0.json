@@ -1,0 +1,125 @@
+{
+  "method": "Pooled CLIP/FAISS clip ranking; per ranked clip, choose the frame with highest query cosine similarity and use its timestamp.",
+  "model_id": "openai/clip-vit-base-patch32",
+  "warmup": {
+    "count": 1,
+    "used_existing_query_text": true,
+    "excluded_from_results_and_latency": true
+  },
+  "setup_load_ms_excluded_from_latency": {
+    "index_load_ms": 0.613,
+    "model_load_ms": 237.983,
+    "frame_data_load_ms": 4.196
+  },
+  "footage_hours": 3.125,
+  "index_size_bytes": 5165770,
+  "index_size_mb": 4.926462,
+  "index_size_mb_per_hour": 1.576468,
+  "indexing_speed_x_realtime": "not measured",
+  "frame_sampling_interval_s": 5.0,
+  "frame_grid_ceiling_definition": "Fraction of queries with at least one stored sampled frame timestamp within a labeled window expanded by tolerance_s.",
+  "moment_relevance_definition": "For each ranked clip, hit if its best-frame timestamp falls within a query window expanded by tolerance_s; clip identity is reported separately by clip recall.",
+  "ndcg_relevance_definition": "The same moment-hit booleans, in pooled clip ranking order.",
+  "point_in_window_definition": "Mean temporal_iou for the top-ranked clip's best-frame timestamp; reported as point-in-window, without tolerance.",
+  "splits": {
+    "test": {
+      "split": "test",
+      "query_count": 47,
+      "mean_metrics": {
+        "frame_grid_ceiling": 0.978723,
+        "point_in_window_rate": 0.489362,
+        "ndcg_at_10": 0.732788,
+        "clip_recall_at_1": 0.574468,
+        "clip_recall_at_5": 0.744681,
+        "clip_recall_at_10": 0.808511,
+        "moment_recall_at_1": 0.617021,
+        "moment_recall_at_5": 0.87234,
+        "moment_recall_at_10": 0.978723
+      },
+      "latency_ms": {
+        "encode_ms": {
+          "p50": 9.489,
+          "p95": 11.534
+        },
+        "search_ms": {
+          "p50": 0.063,
+          "p95": 0.069
+        },
+        "frame_pick_ms": {
+          "p50": 0.181,
+          "p95": 0.345
+        },
+        "total_ms": {
+          "p50": 9.819,
+          "p95": 11.772
+        }
+      }
+    },
+    "dev": {
+      "split": "dev",
+      "query_count": 30,
+      "mean_metrics": {
+        "frame_grid_ceiling": 0.966667,
+        "point_in_window_rate": 0.333333,
+        "ndcg_at_10": 0.700734,
+        "clip_recall_at_1": 0.6,
+        "clip_recall_at_5": 0.866667,
+        "clip_recall_at_10": 0.9,
+        "moment_recall_at_1": 0.4,
+        "moment_recall_at_5": 0.9,
+        "moment_recall_at_10": 0.966667
+      },
+      "latency_ms": {
+        "encode_ms": {
+          "p50": 9.849,
+          "p95": 10.777
+        },
+        "search_ms": {
+          "p50": 0.062,
+          "p95": 0.066
+        },
+        "frame_pick_ms": {
+          "p50": 0.164,
+          "p95": 0.208
+        },
+        "total_ms": {
+          "p50": 10.084,
+          "p95": 11.024
+        }
+      }
+    },
+    "all": {
+      "split": "all",
+      "query_count": 77,
+      "mean_metrics": {
+        "frame_grid_ceiling": 0.974026,
+        "point_in_window_rate": 0.428571,
+        "ndcg_at_10": 0.720299,
+        "clip_recall_at_1": 0.584416,
+        "clip_recall_at_5": 0.792208,
+        "clip_recall_at_10": 0.844156,
+        "moment_recall_at_1": 0.532468,
+        "moment_recall_at_5": 0.883117,
+        "moment_recall_at_10": 0.974026
+      },
+      "latency_ms": {
+        "encode_ms": {
+          "p50": 9.454,
+          "p95": 10.91
+        },
+        "search_ms": {
+          "p50": 0.062,
+          "p95": 0.068
+        },
+        "frame_pick_ms": {
+          "p50": 0.164,
+          "p95": 0.176
+        },
+        "total_ms": {
+          "p50": 9.689,
+          "p95": 11.161
+        }
+      }
+    }
+  }
+}
